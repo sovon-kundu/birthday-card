@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Card Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div class="container">
+    <header>
+      <h1>Birthday Card Maker</h1>
+      <p>Choose a theme, enter the names, and generate a shareable card preview.</p>
+    </header>
+
+    <main class="page-grid">
+      <section class="form-panel panel">
+        <h2>Create your card</h2>
+
+        <label>
+          Your name
+          <input type="text" id="senderName" placeholder="Your name" />
+          <div id="senderNameError" class="error-message"></div>
+        </label>
+
+        <label>
+          Recipient name
+          <input type="text" id="recipientName" placeholder="Recipient name" />
+          <div id="recipientNameError" class="error-message"></div>
+        </label>
+
+        <label>
+          Relationship
+          <select id="relationship">
+            <option value="friend">Friend</option>
+            <option value="family">Family</option>
+            <option value="partner">Partner</option>
+            <option value="colleague">Colleague</option>
+            <option value="neighbor">Neighbor</option>
+          </select>
+          <span class="dropdown-arrow">▼</span>
+        </label>
+
+        <label>
+          Card theme
+          <select id="theme">
+            <option value="confetti">Confetti Joy</option>
+            <option value="elegant">Golden Elegance</option>
+            <option value="pastel">Pastel Hearts</option>
+            <option value="bold">Party Pop</option>
+            <option value="floral">Blossom Calm</option>
+          </select>
+          <span class="dropdown-arrow">▼</span>
+        </label>
+
+        <div class="actions-row">
+          <button id="generateButton" type="button">Generate preview</button>
+          <button id="refreshWishButton" type="button" class="secondary">New wish</button>
+        </div>
+
+        <div id="statusMessage" class="status-note">Fill in the names and click "Generate preview" to create your card.</div>
+
+        <div class="share-panel">
+          <h3>Shareable preview link</h3>
+          <div class="link-box">
+            <input id="shareLink" readonly placeholder="Generate the card to create a shareable link" />
+            <button id="copyLinkButton" type="button">Copy link</button>
+          </div>
+          <p class="hint">The preview link expires 10 days after generation.</p>
+        </div>
+      </section>
+
+      <section class="preview-panel panel">
+        <div class="wish-banner">
+          <div>
+            <span class="badge">Birthday wish</span>
+            <p id="randomWish">Your birthday wish will appear here when you generate a card.</p>
+          </div>
+        </div>
+
+        <article id="cardPreview" class="birthday-card theme-confetti">
+          <div class="card-header">Happy Birthday!</div>
+          <div class="card-body">
+            <p class="card-greeting">Hello <span id="previewRecipient">Friend</span>,</p>
+            <p id="cardMessage">Fill in the form and click generate to preview the card text.</p>
+            <p id="previewWish">A random greeting will appear here.</p>
+          </div>
+          <footer class="card-footer">
+            <span id="previewSender">From your friend</span>
+          </footer>
+        </article>
+
+        <div class="regen-buttons">
+          <button id="regenerateSameButton" type="button">Regenerate same prompt</button>
+          <button id="regenerateNewButton" type="button" class="secondary">Regenerate different prompt</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

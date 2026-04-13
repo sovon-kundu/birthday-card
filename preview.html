@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Card Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="preview">
+  <div class="container preview-container">
+    <div class="balloon balloon-1"></div>
+    <div class="balloon balloon-2"></div>
+    <div class="balloon balloon-3"></div>
+    <div class="balloon balloon-4"></div>
+    <main class="preview-main">
+      <article id="previewCard" class="birthday-card theme-confetti">
+        <div class="card-header" id="previewCardHeader">Happy Birthday!</div>
+        <div class="card-body">
+          <p class="card-greeting">Hello <span id="previewRecipient">Friend</span>,</p>
+          <p id="previewCardMessage">Your card message will appear here.</p>
+          <p id="previewWishText">A nice birthday wish will appear here.</p>
+        </div>
+        <footer class="card-footer">
+          <span id="previewCardSender">From your friend</span>
+        </footer>
+      </article>
+
+      <div class="preview-controls">
+        <button id="toggleDetailsButton" type="button" class="secondary">Show details</button>
+        <a href="index.html" class="btn-link secondary">CREATE</a>
+      </div>
+    </main>
+
+    <aside id="detailsPanel" class="panel details-hidden">
+      <div class="preview-info">
+        <h2>Card details</h2>
+        <p><strong>Recipient:</strong> <span id="infoRecipient">Friend</span></p>
+        <p><strong>Sender:</strong> <span id="infoSender">Your friend</span></p>
+        <p><strong>Relationship:</strong> <span id="infoRelationship">Friend</span></p>
+        <p><strong>Theme:</strong> <span id="infoTheme">Confetti Joy</span></p>
+        <p id="expiryText">Expires: </p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
